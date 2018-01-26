@@ -47,6 +47,7 @@ Virtual Box / Vagrant / Dockerを使ってローカル環境を汚さずに開�
 * [Bare metal Raspberry Pi 3 tutorials](https://github.com/bztsrc/raspi3-tutorial)
 	* ラズパイ3が対象
 	* ラズパイ3持ちなのでありがたい
+        * 頻繁に更新されているっぽい
 	* クロスコンパイル環境の説明もある
 	* ラズパイ3だと、64bit・マルチコア・GPUということを考えないといけない
 * Interfaceの2017年2月号目次
@@ -57,9 +58,11 @@ Virtual Box / Vagrant / Dockerを使ってローカル環境を汚さずに開�
 
 ### ビルドめも
 
+[Bare metal Raspberry Pi 3 tutorials](https://github.com/bztsrc/raspi3-tutorial/tree/master/00_crosscompiler)を参考にトライ。ところどころ動くように修正した。ビルド時に`isl`のシンボリックリンクのパスを見てくれなくて躓いた。
+
 #### 環境
 
-再現した環境
+再現した環境。多分Virtual Box上でも動くと思う。
 
 * Ubuntu 17.10 on Parallels Desktop
 
