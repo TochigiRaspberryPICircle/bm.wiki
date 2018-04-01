@@ -143,3 +143,9 @@ $ ./configure --target-list=aarch64-softmmu,aarch64-linux-user --enable-modules 
 $ make -j4
 $ sudo make install
 ```
+
+---
+
+## 2018-04-01
+
+* [Raspberry Pi Zero WでベアメタルUART](https://github.com/boochow/bare_matal_rpi_zero)
