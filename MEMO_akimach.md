@@ -69,6 +69,12 @@ Virtual Box / Vagrant / Dockerを使ってローカル環境を汚さずに開�
 #### ダウンロード
 
 ```
+sudo apt update
+sudo apt upgrade
+sudo apt-get install build-essential git
+```
+
+```
 $ mkdir crosscompiler
 $ cd crosscompiler
 $ wget http://ftp.jaist.ac.jp/pub/GNU/binutils/binutils-2.29.tar.gz
