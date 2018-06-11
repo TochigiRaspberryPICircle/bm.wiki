@@ -155,3 +155,13 @@ $ sudo make install
 ## 2018-04-01
 
 * [Raspberry Pi Zero WでベアメタルUART](https://github.com/boochow/bare_matal_rpi_zero)
+
+## 2018-06-11
+
+シリアルコンソール接続
+
+```
+screen /dev/tty.SLAB_USBtoUART 115200
+```
+
+* 接続解除 : `ctrl+a d`
