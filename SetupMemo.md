@@ -57,20 +57,46 @@ end
 * Ubuntuにログインしている状態で（vagrant ssh）
 * 必要なファイルのダウンロードとビルド
 
-## Ubunts にログインしてチェックアウト
+```
+> sudo apt update
+> sudo apt upgrade -y
+> sudo apt-get -y install build-essential git
+> sudo apt-get install zlib1g-dev
+
+> sudo mkdir -p /usr/local/cross-compiler/bin
+> echo "export PATH=/usr/local/cross-compiler/bin:$PATH" >> ~/.bashrc
+source ~/.bashrc
+
+> mkdir build; cd build
+> wget http://ftp.jaist.ac.jp/pub/GNU/binutils/binutils-2.29.tar.gz
+> wget http://ftpmirror.gnu.org/gcc/gcc-7.2.0/gcc-7.2.0.tar.gz
+> wget http://ftp.jaist.ac.jp/pub/GNU/mpfr/mpfr-4.0.0.tar.gz
+> wget http://ftp.jaist.ac.jp/pub/GNU/gmp/gmp-6.1.2.tar.xz
+> wget http://ftp.jaist.ac.jp/pub/GNU/mpc/mpc-1.1.0.tar.gz
+> wget ftp://gcc.gnu.org/pub/gcc/infrastructure/cloog-0.18.1.tar.gz
+
+> for i in *.tar.gz; do tar -xzf $i; done
+> for i in *.tar.bz2; do tar -xjf $i; done
+> for i in *.tar.xz; do tar -Jxf $i; done
+```
+
+## Binutils
 
 ```
-> git clone https://github.com/vestige/raspi3-tutorial.git
-> cd /raspi3-tutorial/03_uart1
-> make
-> cp kernel8.img kernel8.elf /home/vagrant/shared/
+> cd binutils-2.29/
+> ./configure --prefix=/usr/local/cross-compiler --target=aarch64-elf --enable-shared --enable-threads=posix --enable-libmpx --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-clocale=gnu --disable-libstdcxx-pch --disable-libssp --enable-plugin --disable-linker-build-id --enable-lto --enable-install-libiberty --with-linker-hash-style=gnu --with-gnu-ld--enable-gnu-indirect-function --disable-multilib --disable-werror --enable-checking=release --enable-default-pie --enable-default-ssp --enable-gnu-unique-object
+> make -j4
+> sudo make install
 ```
 
-------
-- boot
-- sdカードにやく
-https://qiita.com/toshinaga/items/8999d3fcda8e2c3e2667#configtxtの記述
-- main.cを書き換え　while (1)
-
-確認の仕方
-https://github.com/TochigiRaspberryPICircle/bm/wiki/MEMO_akimach#2018-06-11
+## gcc
+```
+> cd gcc-7.2.0/
+> ln -s ../mpfr-4.0.0 mpfr
+> ln -s ../gmp-6.1.2 gmp
+> ln -s ../mpc-1.1.0 mpc
+> ln -s ../cloog-0.18.1 cloog
+> ./configure --prefix=/usr/local/cross-compiler --target=aarch64-elf --enable-languages=c --enable-shared --enable-threads=posix --enable-libmpx --with-system-zlib --enable-__cxa_atexit --disable-libunwind-exceptions --enable-clocale=gnu --disable-libstdcxx-pch --disable-libssp --enable-plugin --disable-linker-build-id --enable-lto --enable-install-libiberty --with-linker-hash-style=gnu --with-gnu-ld--enable-gnu-indirect-function --disable-multilib --disable-werror --enable-checking=release --enable-default-pie --enable-default-ssp --enable-gnu-unique-object
+> make -j4 all-gcc
+> sudo make install-gcc
+```
