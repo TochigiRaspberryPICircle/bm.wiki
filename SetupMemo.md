@@ -36,8 +36,16 @@
    * 共有フォルダの設定
    * メモリ設定
 
-
-
+```
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/xenial64"
+  config.vm.synced_folder "./share_data", "/home/vagrant/shared"
+  config.vm.provider "virtualbox" do |vb|
+      vb.gui = true
+      vb.memory = "4096"
+  end
+end
+```
 
 ###  terminal 起動
 ```
