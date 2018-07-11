@@ -11,8 +11,8 @@
 ------
 - boot
 - sdカードにやく
-https://qiita.com/toshinaga/items/8999d3fcda8e2c3e2667#configtxtの記述
+   - https://qiita.com/toshinaga/items/8999d3fcda8e2c3e2667#configtxtの記述
 - main.cを書き換え　while (1)
 
-確認の仕方
+- 確認の仕方
 https://github.com/TochigiRaspberryPICircle/bm/wiki/MEMO_akimach#2018-06-11
