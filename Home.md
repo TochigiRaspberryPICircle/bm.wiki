@@ -1,6 +1,7 @@
 Welcome to the bm wiki!
 
 * [[SetupMemo]]
+* [[FirstTest]]
 
 ### よくつかうVagrant コマンド
 ```
