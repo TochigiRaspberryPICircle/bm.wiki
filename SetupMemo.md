@@ -11,17 +11,33 @@
 
 ## Ubuntuのインストール[自分でつくるパターン]
 * フォルダを作成
+
+```
+> mkdir ~/vagrant_box/vos
+```
+
 * データを共有するためのフォルダを作成
+
+```
+> cd vos
+> mkdir share_data
+```
+
 * terminal 起動
 
 ```
+> cd ~/vagrant_box/vos
 > vagrant init ubuntu/xenial64
 > vagrant up
 ```
 
 ### Vagrantファイルの編集
-* 共有フォルダの設定
-* メモリ設定
+* vagrant up をしたフォルダの直下にできた"Vagrantfile"を編集して以下の二つの内容を設定する
+   * 共有フォルダの設定
+   * メモリ設定
+
+
+
 
 ###  terminal 起動
 ```
