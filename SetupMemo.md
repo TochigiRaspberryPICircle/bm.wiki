@@ -23,7 +23,7 @@
 > mkdir share_data
 ```
 
-* terminal 起動
+* Ubuntuインストールと起動
 
 ```
 > cd ~/vagrant_box/vos
@@ -47,7 +47,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-###  terminal 起動
+###  ubuntuの再起動とログイン
 ```
 > vagrant reload
 > vagrant ssh
