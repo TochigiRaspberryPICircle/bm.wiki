@@ -15,8 +15,8 @@
 * terminal 起動
 
 ```
-   > vagrant init ubuntu/xenial64
-   > vagrant up
+> vagrant init ubuntu/xenial64
+> vagrant up
 ```
 
 ### Vagrantファイルの編集
@@ -25,15 +25,8 @@
 
 ###  terminal 起動
 ```
-   > vagrant reload
-   > vagrant ssh
-```
-
-### Vagrant コマンド
-```
-   > vagrant up
-   > vagrant reload
-   > vagrant halt
+> vagrant reload
+> vagrant ssh
 ```
 
 # クロスコンパイラ用の環境作成
